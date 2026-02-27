@@ -1,35 +1,29 @@
 const mongoose = require('mongoose');
 
 const bicicletaSchema = new mongoose.Schema({
+    code: {
+        type: Number,
+        required: [true, 'El código es obligatorio'],
+        unique: true
+    },
     color: {
         type: String,
-        required: true
+        required: [true, 'El color es obligatorio']
     },
     modelo: {
         type: String,
-        required: true
+        required: [true, 'El modelo es obligatorio']
     },
     ubicacion: {
-        type: [Number],
-        index: '2dsphere',
-        required: true,
-        validate: {
-            validator: function (ubicacion) {
-                return ubicacion.length === 2 &&
-                    ubicacion[0] >= -90 && ubicacion[0] <= 90 &&
-                    ubicacion[1] >= -180 && ubicacion[1] <= 180;
-            },
-            message: 'Ubicacion debe ser [latitud, longitud] valida'
+        type: {
+            type: String,
+            default: 'Point'
+        },
+        coordinates: {
+            type: [Number],
+            required: [true, 'Las coordenadas son obligatorias']
         }
     }
-}, {
-    timestamps: true
 });
 
-bicicletaSchema.methods.toString = function () {
-    return `Bicicleta ID: ${this._id} | Color: ${this.color} | Modelo: ${this.modelo}`;
-};
-
-const Bicicleta = mongoose.model('Bicicleta', bicicletaSchema);
-
-module.exports = Bicicleta;
+module.exports = mongoose.model('Bicicleta', bicicletaSchema);

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API de Bicicletas - Módulo 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h2 i {
+            color: #667eea;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+
+        .endpoints {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .endpoint {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e0e0e0;
+        }
+
+        .endpoint .method {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.8em;
+            margin-right: 10px;
+        }
+
+        .method.get {
+            background: #61affe;
+        }
+
+        .method.post {
+            background: #49cc90;
+        }
+
+        .method.put {
+            background: #fca130;
+        }
+
+        .method.delete {
+            background: #f93e3e;
+        }
+
+        .endpoint .url {
+            font-family: monospace;
+            color: #666;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            background: #e7f5ff;
+            color: #0366d6;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: transform 0.2s;
+            margin-top: 20px;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .success-icon {
+            color: #28a745;
+            font-size: 1.2em;
+        }
+
+        .warning-icon {
+            color: #ffc107;
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚲 API de Bicicletas</h1>
+            <p>Proyecto Módulo 2 - Desarrollo del lado servidor</p>
+            <p style="font-size: 1em; margin-top: 10px;">Node.js, Express y MongoDB</p>
+        </div>
+
+        <div class="content">
+            <!-- Sección de información del proyecto -->
+            <div class="section">
+                <h2>
+                    <span>📋</span> Sobre el Proyecto
+                </h2>
+                <p>API RESTful para gestión de bicicletas desarrollada con Node.js, Express y MongoDB. Este proyecto
+                    cumple con todos los requisitos del Módulo 2.</p>
+
+                <div style="margin-top: 15px;">
+                    <span class="badge">✅ Tests aprobados</span>
+                    <span class="badge">✅ MongoDB Compass</span>
+                    <span class="badge">✅ Postman collection</span>
+                    <span class="badge">✅ Modelo con persistencia</span>
+                </div>
+            </div>
+
+            <!-- Sección de enlaces importantes -->
+            <div class="section">
+                <h2>
+                    <span>🔗</span> Enlaces Importantes
+                </h2>
+                <p>Accede al código fuente y documentación completa:</p>
+
+                <a href="https://github.com/wilfredoisias/Desarrollo-del-lado-servidor-NodeJS-Express-y-MongoDB---Modulo-2"
+                    class="button" target="_blank">
+                    📂 Ver Repositorio en GitHub
+                </a>
+
+                <div style="margin-top: 20px;">
+                    <p><strong>Para clonar el repositorio:</strong></p>
+                    <div class="code-block">
+                        git clone
+                        https://github.com/wilfredoisias/Desarrollo-del-lado-servidor-NodeJS-Express-y-MongoDB---Modulo-2.git<br>
+                        cd Desarrollo-del-lado-servidor-NodeJS-Express-y-MongoDB---Modulo-2<br>
+                        npm install<br>
+                        npm test
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección de endpoints de la API -->
+            <div class="section">
+                <h2>
+                    <span>🚀</span> Endpoints de la API
+                </h2>
+
+                <div class="endpoints">
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="url">/api/bicicletas</span>
+                        <p style="margin-top: 10px; color: #666; font-size: 0.9em;">Obtener todas las bicicletas</p>
+                    </div>
+
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="url">/api/bicicletas/:code</span>
+                        <p style="margin-top: 10px; color: #666; font-size: 0.9em;">Obtener bicicleta por código</p>
+                    </div>
+
+                    <div class="endpoint">
+                        <span class="method post">POST</span>
+                        <span class="url">/api/bicicletas</span>
+                        <p style="margin-top: 10px; color: #666; font-size: 0.9em;">Crear nueva bicicleta</p>
+                    </div>
+
+                    <div class="endpoint">
+                        <span class="method put">PUT</span>
+                        <span class="url">/api/bicicletas/:code</span>
+                        <p style="margin-top: 10px; color: #666; font-size: 0.9em;">Actualizar bicicleta</p>
+                    </div>
+
+                    <div class="endpoint">
+                        <span class="method delete">DELETE</span>
+                        <span class="url">/api/bicicletas/:code</span>
+                        <p style="margin-top: 10px; color: #666; font-size: 0.9em;">Eliminar bicicleta</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección de evidencias -->
+            <div class="section">
+                <h2>
+                    <span>📸</span> Evidencias para la Evaluación
+                </h2>
+
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2em;">📊</div>
+                        <p><strong>Mongo Compass</strong></p>
+                        <p style="font-size: 0.9em; color: #666;">Base: red_bicicletas</p>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <div style="font-size: 2em;">🧪</div>
+                        <p><strong>Tests Aprobados</strong></p>
+                        <p style="font-size: 0.9em; color: #666;">npm test: ✅ 10 tests</p>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <div style="font-size: 2em;">📮</div>
+                        <p><strong>Postman</strong></p>
+                        <p style="font-size: 0.9em; color: #666;">API funcional</p>
+                    </div>
+                </div>
+
+                <p style="margin-top: 20px; font-style: italic; color: #666;">
+                    Las capturas de pantalla completas están disponibles en el repositorio, en la carpeta /screenshots
+                </p>
+            </div>
+
+            <!-- Sección de requisitos cumplidos -->
+            <div class="section">
+                <h2>
+                    <span>✅</span> Requisitos del Proyecto
+                </h2>
+
+                <table style="width: 100%; border-collapse: collapse;">
+                    <tr style="border-bottom: 1px solid #ddd;">
+                        <td style="padding: 10px;">1. Carpeta models dentro de spec</td>
+                        <td style="color: #28a745;">✓</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #ddd;">
+                        <td style="padding: 10px;">2. Tests aprobados</td>
+                        <td style="color: #28a745;">✓</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #ddd;">
+                        <td style="padding: 10px;">3. Tests de cada operación API</td>
+                        <td style="color: #28a745;">✓</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #ddd;">
+                        <td style="padding: 10px;">4. Archivo bicicleta_api_test.spec.js</td>
+                        <td style="color: #28a745;">✓</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #ddd;">
+                        <td style="padding: 10px;">5. npm test todos aprobados</td>
+                        <td style="color: #28a745;">✓</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #ddd;">
+                        <td style="padding: 10px;">6. Colecciones en Mongo Compass</td>
+                        <td style="color: #28a745;">✓</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #ddd;">
+                        <td style="padding: 10px;">7. Base "red_bicicletas" con mongoose</td>
+                        <td style="color: #28a745;">✓</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #ddd;">
+                        <td style="padding: 10px;">8. Modelo funcional en Postman</td>
+                        <td style="color: #28a745;">✓</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #ddd;">
+                        <td style="padding: 10px;">9. Documentos en Mongo Compass</td>
+                        <td style="color: #28a745;">✓</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px;">10. Tests del modelo con persistencia</td>
+                        <td style="color: #28a745;">✓</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Sección de tecnologías -->
+            <div class="section">
+                <h2>
+                    <span>🛠️</span> Tecnologías Utilizadas
+                </h2>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 15px;">
+                    <span class="badge" style="background: #333; color: white;">Node.js</span>
+                    <span class="badge" style="background: #333; color: white;">Express</span>
+                    <span class="badge" style="background: #333; color: white;">MongoDB</span>
+                    <span class="badge" style="background: #333; color: white;">Mongoose</span>
+                    <span class="badge" style="background: #333; color: white;">Mocha</span>
+                    <span class="badge" style="background: #333; color: white;">Chai</span>
+                    <span class="badge" style="background: #333; color: white;">Supertest</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Desarrollado por Wilfredo Isias - Módulo 2: Desarrollo del lado servidor con Node.js, Express y MongoDB
+            </p>
+            <p style="font-size: 0.9em; margin-top: 10px;">📅 Proyecto entregado: 25 de febrero de 2026</p>
+        </div>
+    </div>
+</body>
+
+</html>
